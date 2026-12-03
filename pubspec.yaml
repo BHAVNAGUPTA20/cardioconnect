@@ -1,0 +1,57 @@
+name: cardioconnect
+description: >-
+  CardioConnect - offline-first postoperative cardiac follow-up and
+  clinician-supervised INR monitoring for Indian patients.
+  Deterministic rules only. No AI, no paid APIs.
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.6.0 <4.0.0"
+  flutter: ">=3.27.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # Local database. SQLCipher build of sqflite = encrypted database file.
+  sqflite_sqlcipher: ^3.1.1
+  sqflite_common: ^2.5.4
+  path: ^1.9.0
+  path_provider: ^2.1.5
+
+  # Database key and app settings, stored in Android Keystore-backed storage.
+  flutter_secure_storage: ^9.2.4
+
+  # PIN hashing and audit hash chain.
+  crypto: ^3.0.6
+
+  # Reminders (INR test, medicines, appointments). Fully local.
+  flutter_local_notifications: ^17.2.4
+  timezone: ^0.9.4
+
+  # Report uploads (PDF / photo) and camera capture of lab reports.
+  file_picker: ">=8.1.0 <11.0.0"
+  image_picker: ^1.1.2
+
+  # Export / backup sharing.
+  share_plus: ^10.1.4
+
+  # Dial 108/112/clinic and open saved PDFs with the phone's viewer.
+  url_launcher: ^6.3.1
+  open_filex: ^4.5.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  sqflite_common_ffi: ^2.3.4
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/i18n/
